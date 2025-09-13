@@ -545,7 +545,7 @@ function initAttachmentPreview() {
   const preview = document.getElementById("preview");
   const dropArea = document.getElementById("dropArea");
 
-  if (!fileInput || !uploadLink || !preview || !dropArea) return; // safety check
+  if (!fileInput || !uploadLink || !preview || !dropArea) return; 
 
   // Click on "upload" link
   uploadLink.addEventListener("click", (e) => {
@@ -1000,19 +1000,15 @@ document.querySelectorAll(".priority-item").forEach((item) =>
 );
 
 // ------------------ PREVENT DRAWER OPENING FROM BUTTON CLICKS ------------------
-// This is to avoid the drawer opening when clicking buttons inside the task card.
-// We rely on attachTaskCardClick (per card) for opening the drawer.
 document.addEventListener(
   "click",
   (e) => {
-    // if clicking a button inside .task-card we stop propagation up to global drawer handler
     if (
       e.target.closest(".task-card") &&
       (e.target.closest("button") ||
         e.target.closest(".task-action-btn") ||
         e.target.closest(".no-drawer"))
     ) {
-      // let button's own handler run, but prevent the global open drawer code that would run if you used a document-level open
       e.stopPropagation();
     }
   },

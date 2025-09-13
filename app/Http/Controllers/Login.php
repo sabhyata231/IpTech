@@ -19,7 +19,7 @@ class Login extends Controller
            
             return redirect()->route('maindashboard');
         }else{
-           //after login faild task
+           //after login failed task
             return redirect()->back()->with(["message"=>"No user data found..!"]);
         }
     }

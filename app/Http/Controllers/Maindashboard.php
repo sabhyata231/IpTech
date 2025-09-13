@@ -8,7 +8,7 @@ class Maindashboard extends Controller
 {
     //
     public function index(Request $req){
-        $user="hello users ";
+        $user="Hello IP Tech  ";
         return view('MaindashboardIndex',compact('user'));
     }
 }
